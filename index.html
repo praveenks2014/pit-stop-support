@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Pit Stop: Road Companion — Support</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --red:    #EF4444;
+      --cyan:   #06B6D4;
+      --green:  #22C55E;
+      --purple: #8B5CF6;
+      --amber:  #F59E0B;
+      --bg:     #F8FAFC;
+      --card:   #FFFFFF;
+      --text:   #0F172A;
+      --muted:  #64748B;
+      --border: #E2E8F0;
+      --radius: 16px;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* ── Hero ── */
+    .hero {
+      background: linear-gradient(135deg, #0F172A 0%, #1E293B 60%, #0F172A 100%);
+      color: white;
+      padding: 80px 24px 60px;
+      text-align: center;
+    }
+    .hero-icon {
+      width: 88px; height: 88px;
+      background: linear-gradient(135deg, var(--red), #F97316);
+      border-radius: 22px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 44px;
+      margin: 0 auto 24px;
+      box-shadow: 0 20px 60px rgba(239,68,68,0.4);
+    }
+    .hero h1 { font-size: clamp(28px, 5vw, 48px); font-weight: 800; letter-spacing: -1px; }
+    .hero .sub { font-size: 18px; color: #94A3B8; margin-top: 10px; }
+    .badge-row { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 28px; }
+    .badge {
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 100px;
+      padding: 8px 18px;
+      font-size: 14px;
+      font-weight: 600;
+      backdrop-filter: blur(8px);
+    }
+
+    /* ── Sections ── */
+    .section { max-width: 900px; margin: 0 auto; padding: 60px 24px; }
+    .section-title {
+      font-size: 28px; font-weight: 800;
+      letter-spacing: -0.5px;
+      margin-bottom: 8px;
+    }
+    .section-sub { color: var(--muted); font-size: 16px; margin-bottom: 36px; }
+
+    /* ── Features Grid ── */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 16px;
+    }
+    .feature-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      transition: box-shadow 0.2s;
+    }
+    .feature-card:hover { box-shadow: 0 8px 32px rgba(0,0,0,0.08); }
+    .feature-icon { font-size: 32px; margin-bottom: 14px; }
+    .feature-card h3 { font-size: 17px; font-weight: 700; margin-bottom: 8px; }
+    .feature-card p { font-size: 14px; color: var(--muted); line-height: 1.6; }
+    .feature-tag {
+      display: inline-block;
+      font-size: 11px; font-weight: 700;
+      padding: 3px 10px; border-radius: 100px;
+      margin-bottom: 10px; text-transform: uppercase; letter-spacing: 0.5px;
+    }
+
+    /* ── What's New ── */
+    .whats-new { background: #0F172A; color: white; padding: 60px 24px; }
+    .whats-new .inner { max-width: 900px; margin: 0 auto; }
+    .whats-new .section-title { color: white; }
+    .whats-new .section-sub { color: #94A3B8; }
+    .update-list { list-style: none; display: flex; flex-direction: column; gap: 16px; }
+    .update-list li {
+      display: flex; gap: 16px; align-items: flex-start;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 14px;
+      padding: 18px 20px;
+    }
+    .update-icon { font-size: 24px; flex-shrink: 0; margin-top: 2px; }
+    .update-list h4 { font-size: 15px; font-weight: 700; margin-bottom: 4px; }
+    .update-list p { font-size: 14px; color: #94A3B8; line-height: 1.5; }
+
+    /* ── FAQ ── */
+    .faq-list { display: flex; flex-direction: column; gap: 12px; }
+    .faq-item {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+    .faq-q {
+      width: 100%; text-align: left;
+      padding: 18px 22px;
+      font-size: 15px; font-weight: 700;
+      background: none; border: none; cursor: pointer;
+      color: var(--text);
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px;
+    }
+    .faq-q::after { content: "+"; font-size: 22px; color: var(--muted); flex-shrink: 0; }
+    .faq-a {
+      padding: 0 22px 18px;
+      font-size: 14px; color: var(--muted); line-height: 1.7;
+    }
+
+    /* ── Privacy ── */
+    .privacy-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 14px;
+    }
+    .privacy-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      text-align: center;
+    }
+    .privacy-card .p-icon { font-size: 28px; margin-bottom: 10px; }
+    .privacy-card h4 { font-size: 14px; font-weight: 700; margin-bottom: 6px; }
+    .privacy-card p { font-size: 13px; color: var(--muted); }
+
+    /* ── Contact ── */
+    .contact-strip {
+      background: linear-gradient(135deg, var(--red), #F97316);
+      color: white; text-align: center;
+      padding: 60px 24px;
+    }
+    .contact-strip h2 { font-size: 28px; font-weight: 800; margin-bottom: 10px; }
+    .contact-strip p { font-size: 16px; opacity: 0.9; margin-bottom: 28px; }
+    .contact-btn {
+      display: inline-block;
+      background: white; color: var(--red);
+      font-weight: 800; font-size: 15px;
+      padding: 14px 32px; border-radius: 100px;
+      text-decoration: none;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+      transition: transform 0.15s;
+    }
+    .contact-btn:hover { transform: translateY(-2px); }
+
+    /* ── Footer ── */
+    footer {
+      background: #0F172A; color: #475569;
+      text-align: center; padding: 32px 24px;
+      font-size: 13px;
+    }
+    footer a { color: #64748B; text-decoration: none; }
+    footer a:hover { color: white; }
+
+    /* ── Utility ── */
+    .divider { border: none; border-top: 1px solid var(--border); margin: 0; }
+    @media (max-width: 600px) {
+      .hero { padding: 60px 20px 48px; }
+      .section { padding: 48px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Hero -->
+<header class="hero">
+  <div class="hero-icon">⛽</div>
+  <h1>The Pit Stop</h1>
+  <p class="sub">Road Companion for India</p>
+  <div class="badge-row">
+    <span class="badge">⛽ Fuel</span>
+    <span class="badge">⚡ EV</span>
+    <span class="badge">🌿 CNG &amp; Bio</span>
+    <span class="badge">🍽 Restaurants</span>
+    <span class="badge">🚻 Toilets</span>
+    <span class="badge">🛒 Shopping</span>
+    <span class="badge">🗺 Travel Guide</span>
+  </div>
+</header>
+
+<!-- Features -->
+<section class="section">
+  <h2 class="section-title">Everything a driver needs, in one app</h2>
+  <p class="section-sub">The Pit Stop covers every essential stop on India's roads — with live data, community ratings, and Google-powered details.</p>
+
+  <div class="features-grid">
+
+    <div class="feature-card">
+      <span class="feature-tag" style="background:#FEF2F2;color:#EF4444;">Fuel</span>
+      <div class="feature-icon">⛽</div>
+      <h3>Petrol Bunks</h3>
+      <p>Find nearby fuel stations with live community queue status — Clear, Moderate, or Heavy. One tap to navigate, call, or check today's hours.</p>
+    </div>
+
+    <div class="feature-card">
+      <span class="feature-tag" style="background:#ECFEFF;color:#06B6D4;">EV</span>
+      <div class="feature-icon">⚡</div>
+      <h3>EV Chargers</h3>
+      <p>Locate electric vehicle charging points near you. See open/closed status, distance, Google ratings, and full contact details.</p>
+    </div>
+
+    <div class="feature-card">
+      <span class="feature-tag" style="background:#F0FDF4;color:#22C55E;">CNG</span>
+      <div class="feature-icon">🚙</div>
+      <h3>CNG Stations</h3>
+      <p>Never waste time searching for compressed natural gas. See the nearest stations with live status and community queue reports.</p>
+    </div>
+
+    <div class="feature-card">
+      <span class="feature-tag" style="background:#F0FDF4;color:#16A34A;">Bio Fuel</span>
+      <div class="feature-icon">🍃</div>
+      <h3>Bio Fuel Stations</h3>
+      <p>Find ethanol and hydrogen fuel stations as India's green energy network expands. Stay ahead with the latest listings.</p>
+    </div>
+
+    <div class="feature-card">
+      <span class="feature-tag" style="background:#F5F3FF;color:#8B5CF6;">Food</span>
+      <div class="feature-icon">🍽</div>
+      <h3>Restaurants</h3>
+      <p>Filter by Veg, Non-Veg, or Vegan. Set your budget from Budget to Luxury. See popular dishes, Google summaries, and reviews.</p>
+    </div>
+
+    <div class="feature-card">
+      <span class="feature-tag" style="background:#ECFEFF;color:#06B6D4;">Toilets</span>
+      <div class="feature-icon">🚻</div>
+      <h3>Clean Toilets</h3>
+      <p>Community cleanliness scores for public restrooms — rated by real users in the last 30 minutes, today, and this month. Separate scores for Male, Female &amp; Both.</p>
+    </div>
+
+    <div class="feature-card">
+      <span class="feature-tag" style="background:#FFFBEB;color:#F59E0B;">Shopping</span>
+      <div class="feature-icon">🛒</div>
+      <h3>Shopping</h3>
+      <p>Find motor parts, medicine, groceries, clothing, and more near you. Search by product type with full Google-powered details.</p>
+    </div>
+
+    <div class="feature-card">
+      <span class="feature-tag" style="background:#EFF6FF;color:#3B82F6;">Travel</span>
+      <div class="feature-icon">🗺</div>
+      <h3>Travel Guide</h3>
+      <p>Plan entire road trips. Enter start and destination, set your fuel, food, and budget preferences — get a curated list of recommended stops along the route.</p>
+    </div>
+
+  </div>
+</section>
+
+<hr class="divider" />
+
+<!-- What's New -->
+<div class="whats-new" id="whats-new">
+  <div class="inner">
+    <h2 class="section-title">What's New</h2>
+    <p class="section-sub">Latest update brings Google-powered details to every listing type</p>
+
+    <ul class="update-list">
+      <li>
+        <span class="update-icon">⭐</span>
+        <div>
+          <h4>Google Reviews on every listing</h4>
+          <p>Tap any petrol bunk, EV charger, CNG station, restaurant, restroom, shopping stop, or bio fuel station to see real Google Reviews from visitors — right inside the app.</p>
+        </div>
+      </li>
+      <li>
+        <span class="update-icon">💬</span>
+        <div>
+          <h4>Google Summary on all detail screens</h4>
+          <p>A concise AI-powered editorial summary now appears at the top of every listing detail, giving you an instant overview before you drive there.</p>
+        </div>
+      </li>
+      <li>
+        <span class="update-icon">📞</span>
+        <div>
+          <h4>Contact details for all listing types</h4>
+          <p>Phone numbers are now shown and tappable to call directly across all categories — fuel stations, restrooms, EV chargers, shops, and more.</p>
+        </div>
+      </li>
+      <li>
+        <span class="update-icon">🕐</span>
+        <div>
+          <h4>Closing time shown everywhere</h4>
+          <p>Today's hours and closing time are now displayed for every venue type so you know if a place will still be open when you arrive.</p>
+        </div>
+      </li>
+      <li>
+        <span class="update-icon">🚻</span>
+        <div>
+          <h4>Toilet detail screen upgrade</h4>
+          <p>The Clean Toilets detail screen now shows full Google data — summary, phone, hours, and reviews — layered alongside the community cleanliness scores.</p>
+        </div>
+      </li>
+      <li>
+        <span class="update-icon">💰</span>
+        <div>
+          <h4>Restaurant price filters</h4>
+          <p>New Budget / Average / Premium / Luxury filter chips to find restaurants that match your spend preference on the road.</p>
+        </div>
+      </li>
+    </ul>
+  </div>
+</div>
+
+<!-- FAQ -->
+<section class="section" id="faq">
+  <h2 class="section-title">Frequently Asked Questions</h2>
+  <p class="section-sub">Quick answers to common questions</p>
+
+  <div class="faq-list">
+
+    <div class="faq-item">
+      <button class="faq-q" onclick="this.nextElementSibling.style.display=this.nextElementSibling.style.display==='none'?'block':'none'">
+        How does the live queue status work?
+      </button>
+      <div class="faq-a">
+        Queue status at petrol bunks and other stations is crowdsourced — reported by real users like you. When you visit a station, you can report the current queue level (Clear, Moderate, or Heavy). These reports are time-weighted so recent reports carry more importance, giving you the most accurate current picture.
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-q">How is the toilet cleanliness score calculated?</button>
+      <div class="faq-a">
+        Community members submit cleanliness scores from 1–10 along with a recommendation (yes/no). The grid shows average scores across three time windows (last 30 minutes, today, and this month) and across toilet types (Male, Female, Both). More recent reports are weighted higher. Be the first to rate a restroom in your area!
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-q">Where does the listing data come from?</button>
+      <div class="faq-a">
+        Place listings, Google ratings, reviews, editorial summaries, contact details, and hours are sourced from the Google Places API (New). Community queue reports and cleanliness scores are collected from The Pit Stop's own user community. Both data sources are combined to give you the most complete picture.
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-q">Does the app work outside of big cities?</button>
+      <div class="faq-a">
+        Yes. The app uses your GPS location and searches Google's Places database, which covers petrol stations, restaurants, and amenities across India — including highways and smaller towns. Community ratings are more populated in larger cities but Google data is available nationwide.
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-q">How does the Travel Guide work?</button>
+      <div class="faq-a">
+        Enter your starting point and destination, set your preferences (preferred fuel type, food type, budget, and what stops you need), and the Travel Guide generates a curated list of recommended stops along your route — including fuel stations, restaurants, restrooms, and shops — all matched to your preferences.
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-q">What is the FASTag balance check?</button>
+      <div class="faq-a">
+        When using the Travel Guide, you can optionally enter your vehicle number. The app will check your FASTag balance so you know whether you have enough balance for tolls along your planned route before you depart.
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-q">Is the app free?</button>
+      <div class="faq-a">
+        Yes, The Pit Stop is completely free to download and use. All core features — finding fuel, EV chargers, restaurants, toilets, shopping, and using the Travel Guide — are available at no cost.
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-q">My reports or ratings are not showing up. What should I do?</button>
+      <div class="faq-a">
+        Reports typically appear immediately. If you don't see your submission, try pulling down to refresh the list. If the problem persists, please contact us at <a href="mailto:praveenece.mit@gmail.com">praveenece.mit@gmail.com</a> with details about the issue.
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<hr class="divider" />
+
+<!-- Privacy -->
+<section class="section" id="privacy">
+  <h2 class="section-title">Privacy &amp; Data</h2>
+  <p class="section-sub">Your data is handled with care. Here's exactly what we collect and why.</p>
+
+  <div class="privacy-grid">
+    <div class="privacy-card">
+      <div class="p-icon">📍</div>
+      <h4>Location</h4>
+      <p>Used only to find nearby places. Never stored on our servers. Processed on-device.</p>
+    </div>
+    <div class="privacy-card">
+      <div class="p-icon">📊</div>
+      <h4>Community Reports</h4>
+      <p>Queue and cleanliness ratings are anonymous. No account required. No personal data attached.</p>
+    </div>
+    <div class="privacy-card">
+      <div class="p-icon">🚗</div>
+      <h4>Vehicle Number</h4>
+      <p>Optional. Used only for FASTag balance lookup. Never stored or shared.</p>
+    </div>
+    <div class="privacy-card">
+      <div class="p-icon">🔒</div>
+      <h4>No Account Needed</h4>
+      <p>The Pit Stop requires no sign-up, login, or personal information to use any feature.</p>
+    </div>
+    <div class="privacy-card">
+      <div class="p-icon">📡</div>
+      <h4>Third-Party Data</h4>
+      <p>Place listings and reviews are fetched from Google Places API under Google's privacy terms.</p>
+    </div>
+    <div class="privacy-card">
+      <div class="p-icon">🚫</div>
+      <h4>No Ads, No Tracking</h4>
+      <p>We do not sell your data, show targeted ads, or use third-party analytics trackers.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Contact -->
+<div class="contact-strip" id="contact">
+  <h2>Need help?</h2>
+  <p>We're here for you. Reach out for support, feature requests, or to report an issue.</p>
+  <a href="mailto:praveenece.mit@gmail.com" class="contact-btn">✉ Email Support</a>
+</div>
+
+<!-- Footer -->
+<footer>
+  <p>
+    &copy; 2025 The Pit Stop: Road Companion &nbsp;·&nbsp;
+    <a href="#privacy">Privacy Policy</a> &nbsp;·&nbsp;
+    <a href="#faq">FAQ</a> &nbsp;·&nbsp;
+    <a href="mailto:praveenece.mit@gmail.com">Contact</a>
+  </p>
+  <p style="margin-top:8px;">Available on the App Store for iPhone &amp; iPad</p>
+</footer>
+
+</body>
+</html>
